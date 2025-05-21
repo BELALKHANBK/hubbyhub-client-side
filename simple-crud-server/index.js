@@ -1,10 +1,7 @@
 require('dotenv').config();
-const Uri = process.env.MONGODB_URI;
-
 const express = require('express');
 const cors = require('cors');
 const { MongoClient, ObjectId } = require('mongodb');
-require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -13,28 +10,50 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// MongoDB
+// MongoDB setup
 const uri = process.env.MONGODB_URI;
-const client = new MongoClient(Uri, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-});
+const client = new MongoClient(uri);
 
 async function run() {
     try {
+        await client.connect();
         const database = client.db("hobbyhub");
         const groupsCollection = database.collection("groups");
 
-        // POST: Create Group
+        // ✅ Create Group
         app.post('/groups', async(req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
             res.send(result);
         });
 
-        // GET: All Groups
+        // ✅ Get All Groups or MyGroups by userEmail
         app.get('/groups', async(req, res) => {
-            const result = await groupsCollection.find().toArray();
+            const { userEmail } = req.query;
+            const query = userEmail ? { userEmail } : {};
+            const result = await groupsCollection.find(query).toArray();
+            res.send(result);
+        });
+
+        // ✅ Get Single Group by ID (for Update form)
+        app.get('/groups/:id', async(req, res) => {
+            const { id } = req.params;
+            const result = await groupsCollection.findOne({ _id: new ObjectId(id) });
+            res.send(result);
+        });
+
+        // ✅ Update Group by ID
+        app.put('/groups/:id', async(req, res) => {
+            const { id } = req.params;
+            const updatedGroup = req.body;
+            const result = await groupsCollection.updateOne({ _id: new ObjectId(id) }, { $set: updatedGroup });
+            res.send(result);
+        });
+
+        // ✅ Delete Group by ID
+        app.delete('/groups/:id', async(req, res) => {
+            const { id } = req.params;
+            const result = await groupsCollection.deleteOne({ _id: new ObjectId(id) });
             res.send(result);
         });
 
@@ -46,12 +65,10 @@ async function run() {
 
 run();
 
-// Root route
 app.get('/', (req, res) => {
     res.send('HobbyHub Server is Running!');
 });
 
-// Start Server
 app.listen(port, () => {
     console.log(`✅ Server is running on http://localhost:${port}`);
 });
