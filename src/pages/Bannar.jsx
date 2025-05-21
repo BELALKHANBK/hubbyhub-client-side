@@ -35,7 +35,7 @@ const Bannar = () => {
         </div>
         <div className="relative">
           <img
-            src="hhttps://i.ibb.co/tpDSffqW/download-1.jpg"
+            src="https://i.ibb.co/Q3L3WCBR/download.jpg"
             alt="Gaming"
             className="h-[400px] w-full object-cover rounded-xl"
           />
