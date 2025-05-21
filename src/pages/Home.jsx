@@ -5,7 +5,7 @@ import Feature from "./Feauture";
 const Home = () => {
   return (
     
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen -mt-4 bg-gray-50">
       {/* Banner Section */}
       <div>
         <Bannar/>

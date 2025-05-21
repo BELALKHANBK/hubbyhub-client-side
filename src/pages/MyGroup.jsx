@@ -46,7 +46,7 @@ const MyGroup = () => {
   };
 
   const handleUpdate = (id) => {
-    navigate(`/updateGroup/${id}`);
+    navigate(`/updateGro/${id}`);
   };
 
   return (
@@ -65,14 +65,14 @@ const MyGroup = () => {
             <p><span className="font-semibold">Created By:</span> {group.userName} ({group.userEmail})</p>
 
             <div className="flex justify-between mt-4">
-             <Link to={`/update/${group.id}`}>
+            
               <button
                 className="bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600 transition"
                 onClick={() => handleUpdate(group._id)}
               >
                 Update
               </button>
-              </Link>
+             
               <button
                 className="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600 transition"
                 onClick={() => handleDelete(group._id)}

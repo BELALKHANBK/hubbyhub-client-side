@@ -1,4 +1,4 @@
-// src/pages/CreateGroup.jsx
+
 import { useState, useContext } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../provider/AuthContext";
@@ -44,6 +44,7 @@ const CreateGroup = () => {
       setError(err.message);
     }
   };
+
 
   return (
     <div className="max-w-lg mx-auto p-6 bg-white text-black mt-4 rounded shadow">

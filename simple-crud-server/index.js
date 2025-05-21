@@ -10,9 +10,12 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// MongoDB setup
+// MongoDB
 const uri = process.env.MONGODB_URI;
-const client = new MongoClient(uri);
+const client = new MongoClient(uri, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+});
 
 async function run() {
     try {
@@ -20,55 +23,76 @@ async function run() {
         const database = client.db("hobbyhub");
         const groupsCollection = database.collection("groups");
 
-        // ✅ Create Group
+        //  Create group
         app.post('/groups', async(req, res) => {
             const newGroup = req.body;
             const result = await groupsCollection.insertOne(newGroup);
             res.send(result);
         });
 
-        // ✅ Get All Groups or MyGroups by userEmail
+        //  Get all groups
         app.get('/groups', async(req, res) => {
-            const { userEmail } = req.query;
-            const query = userEmail ? { userEmail } : {};
-            const result = await groupsCollection.find(query).toArray();
+            const result = await groupsCollection.find().toArray();
             res.send(result);
         });
 
-        // ✅ Get Single Group by ID (for Update form)
+        //  Get single group by ID
         app.get('/groups/:id', async(req, res) => {
             const { id } = req.params;
-            const result = await groupsCollection.findOne({ _id: new ObjectId(id) });
-            res.send(result);
+            try {
+                const group = await groupsCollection.findOne({ _id: new ObjectId(id) });
+                if (!group) {
+                    return res.status(404).json({ error: 'Group not found' });
+                }
+                res.send(group);
+            } catch (error) {
+                res.status(500).json({ error: 'Failed to fetch group' });
+            }
         });
 
-        // ✅ Update Group by ID
+        //  Delete group by ID
+        app.delete('/groups/:id', async(req, res) => {
+            const { id } = req.params;
+            try {
+                const result = await groupsCollection.deleteOne({ _id: new ObjectId(id) });
+                res.send(result);
+            } catch (error) {
+                res.status(500).json({ error: 'Failed to delete group' });
+            }
+        });
+
+        //  Update group by ID
         app.put('/groups/:id', async(req, res) => {
             const { id } = req.params;
             const updatedGroup = req.body;
-            const result = await groupsCollection.updateOne({ _id: new ObjectId(id) }, { $set: updatedGroup });
-            res.send(result);
+
+            try {
+                const result = await groupsCollection.updateOne({ _id: new ObjectId(id) }, // ID ঠিক আছে তো?
+                    { $set: updatedGroup }
+                );
+                res.send(result);
+            } catch (error) {
+                console.error("Error updating group:", error.message);
+                res.status(500).json({ error: "Update failed" });
+            }
         });
 
-        // ✅ Delete Group by ID
-        app.delete('/groups/:id', async(req, res) => {
-            const { id } = req.params;
-            const result = await groupsCollection.deleteOne({ _id: new ObjectId(id) });
-            res.send(result);
-        });
 
-        console.log("🚀 MongoDB connected and routes are working.");
+
+        console.log(" MongoDB connected and routes are working.");
     } catch (err) {
-        console.error("❌ MongoDB connection failed:", err);
+        console.error(" MongoDB connection failed:", err);
     }
 }
 
 run();
 
+// Root route
 app.get('/', (req, res) => {
     res.send('HobbyHub Server is Running!');
 });
 
+// Start Server
 app.listen(port, () => {
-    console.log(`✅ Server is running on http://localhost:${port}`);
+    console.log(` Server is running on http://localhost:${port}`);
 });

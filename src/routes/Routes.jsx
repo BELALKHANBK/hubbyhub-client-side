@@ -52,7 +52,7 @@ const router = createBrowserRouter([
         Component:Update
       },
       {
-         path:"/update/:id",
+         path:"/updateGro/:id",
          Component:UpdateGroup
 
       }

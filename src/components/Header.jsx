@@ -24,7 +24,7 @@ const Header = () => {
   );
 
   return (
-    <nav className="bg-white shadow-md px-4 py-3">
+    <nav className="bg-white shadow-md text-black px-4 py-3">
       <div className="container mx-auto flex justify-between items-center">
         <Link to="/" className="text-2xl font-bold text-blue-600">HobbyHub</Link>
 

@@ -3,7 +3,10 @@ import { Carousel } from "react-responsive-carousel";
 
 const Bannar = () => {
   return (
-    <div className="mt-4 max-w-6xl mx-auto px-4">
+
+
+  
+    <div className="mt-4 p-8 max-w-6xl mx-auto px-4">
       <Carousel
         autoPlay
         infiniteLoop
@@ -17,7 +20,7 @@ const Bannar = () => {
           <img
             src="https://images.unsplash.com/photo-1557682250-33bd709cbe85"
             alt="Drawing & Painting"
-            className="h-[400px] w-full object-cover rounded-xl"
+            className="h-[400px] w-60 object-cover rounded-5xl"
           />
           <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded">
              Express your creativity with local artists!
