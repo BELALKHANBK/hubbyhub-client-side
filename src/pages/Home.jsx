@@ -1,5 +1,6 @@
 import WhyChooseUs from "../components/WhyChooseUs";
 import Bannar from "./Bannar";
+import Belal from "./Belal";
 import Feature from "./Feauture";
 
 const Home = () => {
@@ -9,6 +10,7 @@ const Home = () => {
       {/* Banner Section */}
       <div>
         <Bannar/>
+        <Belal/>
         <Feature/>
         <WhyChooseUs/>
      

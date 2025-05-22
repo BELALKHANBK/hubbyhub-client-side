@@ -6,133 +6,121 @@ import Swal from "sweetalert2";
 const UpdateGroup = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-const [formData, setFormData] = useState({
-  name: "",
-  hobby: "",
-  description: "",
-  meetingLocation: "",
-  maxMembers: 0,
-  startDate: "",
-  image: ""
-});
+  const [group, setGroup] = useState(null);
 
-
-  // ✅ Load previous data for editing
+  // Load current group data
   useEffect(() => {
     fetch(`http://localhost:5000/groups/${id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data._id) {
-          setFormData(data);
-        } else {
-          Swal.fire("Error", "Group not found", "error");
-          navigate("/mygroup");
-        }
-      })
-      .catch(() => {
-        Swal.fire("Error", "Failed to load group", "error");
-        navigate("/mygroup");
-      });
-  }, [id, navigate]);
+      .then(res => res.json())
+      .then(data => setGroup(data));
+  }, [id]);
 
-  // ✅ Handle input changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+  const handleChange = e => {
+    setGroup({ ...group, [e.target.name]: e.target.value });
   };
 
-  // ✅ Submit update
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
-   try {
-    const res = await fetch(`http://localhost:5000/groups/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
-    });
+     const { _id, ...updateData } = group; // ✅ _id বাদ দিয়ে বাকি ফিল্ড রাখলাম
 
-    if (!res.ok) {
-      const errorData = await res.json();
-      console.error("❌ Server error:", errorData);
-      return;
-    }
+  const res = await fetch(`http://localhost:5000/groups/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(updateData),
+  });
 
-    const data = await res.json();
-    console.log("✅ Updated:", data);
-  } catch (err) {
-    console.error("❌ Network error:", err);
+  const result = await res.json();
+
+  if (res.ok && result.modifiedCount > 0) {
+    Swal.fire("Updated!", "Group has been updated.", "success");
+    navigate("/mygroup");
+  } else {
+    Swal.fire("Error", "Update failed.", "error");
   }
   };
 
+  if (!group) return <p className="text-center mt-10">Loading group...</p>;
+
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h2 className="text-3xl font-bold mb-6 text-center">Update Group</h2>
-      <form onSubmit={handleSubmit} className="space-y-4 text-black bg-white p-6 rounded-xl shadow-lg">
+    <div className="max-w-lg mx-auto mt-8 bg-white p-6 rounded shadow dark:bg-gray-800 dark:text-white">
+      <h2 className="text-2xl font-bold mb-4">Update Group</h2>
+      <form onSubmit={handleSubmit} className="space-y-3">
         <input
-          type="text"
-          name="name"
-          value={formData.name}
+          name="groupName"
+          value={group.groupName}
           onChange={handleChange}
           placeholder="Group Name"
-          className="w-full border p-2 rounded"
           required
+          className="w-full border p-2 rounded"
         />
-        <input
-          type="text"
-          name="hobby"
-          value={formData.hobby}
+        <select
+          name="hobbyCategory"
+          value={group.hobbyCategory}
           onChange={handleChange}
-          placeholder="Hobby Type"
-          className="w-full border p-2 rounded"
           required
-        />
+          className="w-full border p-2 rounded"
+        >
+          <option>Drawing & Painting</option>
+          <option>Photography</option>
+          <option>Video Gaming</option>
+          <option>Cooking</option>
+          <option>Reading</option>
+          <option>Writing</option>
+        </select>
         <textarea
           name="description"
-          value={formData.description}
+          value={group.description}
           onChange={handleChange}
-          placeholder="Group Description"
-          className="w-full border p-2 rounded"
+          placeholder="Description"
           required
+          className="w-full border p-2 rounded"
         />
         <input
-          type="text"
           name="meetingLocation"
-          value={formData.meetingLocation}
+          value={group.meetingLocation}
           onChange={handleChange}
           placeholder="Meeting Location"
-          className="w-full border p-2 rounded"
           required
+          className="w-full border p-2 rounded"
         />
         <input
-          type="number"
           name="maxMembers"
-          value={formData.maxMembers}
+          type="number"
+          value={group.maxMembers}
           onChange={handleChange}
           placeholder="Max Members"
-          className="w-full border p-2 rounded"
           required
+          className="w-full border p-2 rounded"
         />
         <input
-          type="date"
           name="startDate"
-          value={formData.startDate}
+          type="date"
+          value={group.startDate}
           onChange={handleChange}
-          className="w-full border p-2 rounded"
           required
+          className="w-full border p-2 rounded"
         />
         <input
-          type="text"
-          name="image"
-          value={formData.image}
+          name="imageUrl"
+          value={group.imageUrl}
           onChange={handleChange}
           placeholder="Image URL"
-          className="w-full border p-2 rounded"
           required
+          className="w-full border p-2 rounded"
         />
-        <button
-          type="submit"
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-        >
+
+        <input
+          value={group.userName}
+          readOnly
+          className="w-full border p-2 rounded bg-gray-100"
+        />
+        <input
+          value={group.userEmail}
+          readOnly
+          className="w-full border p-2 rounded bg-gray-100"
+        />
+
+        <button type="submit" className="w-full bg-green-600 text-white p-2 rounded">
           Update Group
         </button>
       </form>
