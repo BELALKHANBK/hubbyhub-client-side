@@ -15,7 +15,7 @@ const MyGroup = () => {
         const res = await fetch("http://localhost:5000/groups");
         const data = await res.json();
 
-        // ✅ Email মিলানোর সময় case insensitive করে নিচ্ছি
+        //  Email মিলানোর সময় case insensitive করে নিচ্ছি
         const myGroups = data.filter(
           g => g.userEmail?.toLowerCase() === user.email?.toLowerCase()
         );

@@ -9,7 +9,7 @@ import { Link, NavLink } from 'react-router';
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme(); // ✅ Use theme context
+  const { theme, toggleTheme } = useTheme(); //  Use theme context
 
   const navLinks = (
     <>
@@ -43,7 +43,7 @@ const Header = () => {
 
         {/* Auth & Theme Area Desktop */}
         <div className="hidden md:flex items-center gap-4">
-          {/* ✅ Dark Mode Toggle Button */}
+          {/*  Dark Mode Toggle Button */}
           <button
             onClick={toggleTheme}
             className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-black dark:text-white"

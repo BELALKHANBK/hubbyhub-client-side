@@ -11,13 +11,13 @@ const Feature = () => {
       .then(data => {
         const today = new Date();
 
-        // ✅ Start Date ভবিষ্যতের যেগুলো
+        // Start Date 
         const ongoing = data.filter(group => {
           const date = new Date(group.startDate);
           return date > today;
         });
 
-        // ✅ সর্বোচ্চ ৬টা নেবে
+        // 6 ta group dekhar
         setGroups(ongoing.slice(0, 6));
       });
   }, []);
@@ -43,7 +43,7 @@ const Feature = () => {
               {group.description?.slice(0, 80)}...
             </p>
             <Link
-              to={`/details/${group._id}`}
+              to={`/deatils/${group._id}`}
               className="inline-block mt-3 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
             >
               Details

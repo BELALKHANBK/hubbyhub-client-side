@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import auth from "../firebase/firebase.config"; // ✅ এখানেও default auth
+import { Link, useNavigate } from "react-router-dom";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile } from "firebase/auth";
+import auth from "../firebase/firebase.config"; 
+import { FaRegEyeSlash } from "react-icons/fa";
+import { FaRegEye } from "react-icons/fa6";
+import { FcGoogle } from 'react-icons/fc';
 
 const Register = () => {
   const [error, setError] = useState("");
+   const [showPassword, setShowPassword] = useState(false)
   const navigate = useNavigate();
 
   const handleRegister = (e) => {
@@ -31,6 +35,19 @@ const Register = () => {
       });
   };
 
+  const belal=new GoogleAuthProvider
+const signInGoogle=()=>{
+  signInWithPopup(auth,belal)
+   .then(result=>{
+    console.log(result)
+  
+  })
+  .catch(error =>{
+    console.log(error)
+  }) 
+
+}
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-blue-50 px-4">
       <form onSubmit={handleRegister} className="bg-white text-black p-6 rounded shadow-md w-full max-w-md">
@@ -39,11 +56,35 @@ const Register = () => {
         <input type="text" name="name" placeholder="Full Name" required className="w-full mb-3 px-3 py-2 border rounded" />
         <input type="text" name="photo" placeholder="Photo URL" required className="w-full mb-3 px-3 py-2 border rounded" />
         <input type="email" name="email" placeholder="Email" required className="w-full mb-3 px-3 py-2 border rounded" />
-        <input type="password" name="password" placeholder="Password" required className="w-full mb-3 px-3 py-2 border rounded" />
-        <button type="submit" className="bg-green-500 text-white py-2 px-4 rounded w-full">
+          <div className='relative bg-white border rounded-md'>
+                 <input
+                 type={showPassword ? 'text' : 'password'}
+                 name='password'
+                 className="input bg-white border"
+                  placeholder="Password"
+                   required
+                     minLength="6"
+           pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+           title="Must be more than 6 characters, lowercase letter, uppercase letter"
+                   />
+      <button onClick={() => { setShowPassword(!showPassword) }} className='absolute top-2 right-6 btn btn-xs'>
+                {
+                 showPassword ? <FaRegEyeSlash/> : <FaRegEye />
+                }
+        </button>
+   </div>
+             
+        <button type="submit" className="bg-green-500 text-white py-2 px-4 rounded w-full mt-2">
           Register
         </button>
+         <div className='max-11/12 mx-auto mt-4 ml-45'>
+         <h1 className="-ml-8">Sign In Google</h1>
+<Link to='/'>
+          <button onClick={signInGoogle} className='text-center  '><FcGoogle size={33}/></button>
+
+</Link>         </div>
       </form>
+     
     </div>
   );
 };

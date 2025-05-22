@@ -1,14 +1,14 @@
 // src/components/Feature.jsx
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 
 
 import { AuthContext } from "../provider/AuthContext";
-import { useNavigate } from "react-router";
+
 
 const Belal = () => {
   const [groups, setGroups] = useState([]);
-  const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
+  
+ 
 
   useEffect(() => {
     fetch("/data.json")
@@ -16,13 +16,7 @@ const Belal = () => {
       .then((data) => setGroups(data.slice(0, 6)));
   }, []);
 
-  const handleDetailsClick = (id) => {
-    if (!user) {
-      navigate("/register");
-    } else {
-      navigate(`/deatils/${id}`);
-    }
-  };
+ 
 
   return (
     <section className="py-12 max-w-6xl mx-auto px-4">
@@ -45,12 +39,7 @@ const Belal = () => {
             </h3>
             <p className="text-gray-500 text-sm">{group.category}</p>
             <p className="text-gray-600 mt-2">{group.description}</p>
-            <button
-              onClick={() => handleDetailsClick(group.id)}
-              className="inline-block mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
-            >
-              Details
-            </button>
+            
           </div>
         ))}
       </div>

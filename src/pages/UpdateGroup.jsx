@@ -21,7 +21,7 @@ const UpdateGroup = () => {
 
   const handleSubmit = async e => {
     e.preventDefault();
-     const { _id, ...updateData } = group; // ✅ _id বাদ দিয়ে বাকি ফিল্ড রাখলাম
+     const { _id, ...updateData } = group; 
 
   const res = await fetch(`http://localhost:5000/groups/${id}`, {
     method: "PUT",

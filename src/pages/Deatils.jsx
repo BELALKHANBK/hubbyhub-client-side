@@ -1,77 +1,93 @@
-// src/pages/Details.jsx
-import { Tooltip } from "react-tooltip";
-import "react-tooltip/dist/react-tooltip.css";
 import { useEffect, useState, useContext } from "react";
-import JoinGroup from "./JoinGroup";
+
+import Swal from "sweetalert2";
 import { AuthContext } from "../provider/AuthContext";
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 
-const Details = () => {
-  const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
-  const { joinGroup } = JoinGroup();
-
+const Deatils = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
   const [group, setGroup] = useState(null);
 
   useEffect(() => {
-    fetch("/data.json")
-      .then((res) => res.json())
-      .then((data) => {
-        const found = data.find((item) => item.id === parseInt(id));
-        setGroup(found);
-      });
+    fetch(`http://localhost:5000/groups/${id}`)
+      .then(res => res.json())
+      .then(data => setGroup(data));
   }, [id]);
 
   const handleJoin = () => {
     if (!user) {
-      navigate("/register");
+      navigate("/register"); // 🔒 Not logged in → go to register
       return;
     }
-    joinGroup(group);
-    alert(" You’ve joined the group!");
+    else{
+      navigate('/allgroup')
+    }
+
+    const stored = JSON.parse(localStorage.getItem("joinedGroups")) || [];
+    const alreadyJoined = stored.find(item => item._id === group._id);
+
+    if (alreadyJoined) {
+      Swal.fire("Already Joined", "You have already joined this group!", "info");
+      return;
+    }
+
+    stored.push(group);
+    localStorage.setItem("joinedGroups", JSON.stringify(stored));
+
+    Swal.fire("Success!", "You’ve successfully joined the group.", "success");
   };
 
   if (!group) {
     return (
       <div className="min-h-screen flex justify-center items-center">
-        <p className="text-xl text-gray-600">🔄 লোড হচ্ছে...</p>
+        <p className="text-lg text-gray-600">Loading group details...</p>
       </div>
     );
   }
 
+  const today = new Date();
+  const startDate = new Date(group.startDate);
+  const isExpired = startDate < today;
+
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
+    <div className="max-w-3xl mx-auto p-4 md:p-6 bg-white dark:bg-gray-800 rounded shadow my-10">
       <img
-        src={group.image}
-        alt={group.name}
-        className="w-full h-64 object-cover rounded-xl mb-6"
+        src={group.imageUrl}
+        alt={group.groupName}
+        className="w-full h-64 object-cover rounded mb-4"
       />
-      <h2 className="text-4xl font-bold mb-2">{group.name}</h2>
-      <p className="text-blue-600 font-semibold mb-4">
-        ক্যাটাগরি: {group.category}
+
+      <h2 className="text-3xl font-bold mb-2">{group.groupName}</h2>
+      <p className="text-blue-600 font-semibold mb-2">{group.hobbyCategory}</p>
+      <p className="text-gray-700 dark:text-gray-300 mb-2">{group.description}</p>
+      <p className="text-gray-500">
+        <strong>Location:</strong> {group.meetingLocation}
       </p>
-      <p className="text-gray-700 text-lg">{group.description}</p>
+      <p className="text-gray-500">
+        <strong>Start Date:</strong> {group.startDate}
+      </p>
+      <p className="text-gray-500 mb-4">
+        <strong>Created By:</strong> {group.userName} ({group.userEmail})
+      </p>
 
-      <div className="mt-6 flex items-center gap-4">
-        <button
-  data-tooltip-id="join-tooltip"
-  data-tooltip-content={user ? "Click to join!" : "Please login first!"}
-  onClick={handleJoin}
->
-  Join Group
-</button>
-<Tooltip id="join-tooltip" />
-
-        <Link
-          to="/"
-          className="px-6 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition"
-        >
-          Back to Home
-        </Link>
+      <div className="mt-6">
+        {isExpired ? (
+          <p className="text-red-500 font-medium text-center">
+            🚫 This group is no longer active.
+          </p>
+        ) : (
+          <button
+            onClick={handleJoin}
+            className="w-full md:w-auto bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded text-center"
+          >
+            Join Now
+          </button>
+        )}
       </div>
     </div>
   );
 };
 
-export default Details;
+export default Deatils;
