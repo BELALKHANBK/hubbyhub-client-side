@@ -3,41 +3,47 @@
         "name": "Book Lovers Club",
         "category": "Reading",
         "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794",
-        "description": "Read and discuss books monthly."
+        "description": "Read and discuss books monthly.",
+        "startDate": "2025-06-10"
     },
     {
         "id": 2,
         "name": "Mountain Hikers",
         "category": "Hiking",
         "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
-        "description": "Explore local trails and nature."
+        "description": "Explore local trails and nature.",
+        "startDate": "2024-12-15"
     },
     {
         "id": 3,
         "name": "City Photographers",
         "category": "Photography",
         "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f",
-        "description": "Share and shoot with camera lovers."
+        "description": "Share and shoot with camera lovers.",
+        "startDate": "2025-04-01"
     },
     {
         "id": 4,
         "name": "Kitchen Wizards",
         "category": "Cooking",
         "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0",
-        "description": "Cook together and exchange recipes."
+        "description": "Cook together and exchange recipes.",
+        "startDate": "2025-07-05"
     },
     {
         "id": 5,
         "name": "Weekend Gamers",
         "category": "Video Gaming",
         "image": "https://i.ibb.co/tpDSffqW/download-1.jpg",
-        "description": "Casual gaming for all platforms."
+        "description": "Casual gaming for all platforms.",
+        "startDate": "2025-05-05"
     },
     {
         "id": 6,
         "name": "Paint & Sip",
         "category": "Painting",
         "image": "https://images.unsplash.com/photo-1557682250-33bd709cbe85",
-        "description": "Unleash your inner artist with fun!"
+        "description": "Unleash your inner artist with fun!",
+        "startDate": "2025-08-20"
     }
 ]

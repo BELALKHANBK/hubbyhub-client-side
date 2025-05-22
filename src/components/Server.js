@@ -1,4 +1,4 @@
-const BASE_URL =
+/* const BASE_URL =
     import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export const createGroup = (groupData) =>
@@ -23,4 +23,4 @@ export const updateGroup = (id, updatedData) =>
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedData),
-    }).then(res => res.json());
+    }).then(res => res.json()); */

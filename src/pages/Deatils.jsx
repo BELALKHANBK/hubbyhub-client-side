@@ -1,8 +1,10 @@
-// src/pages/Details.jsx
-import { useEffect, useState, useContext } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
 
-import JoinGroup from "./JoinGroup"; // ধরে নিচ্ছি তুমি এখানে custom hook বা service ব্যবহার করছো
+import { useEffect, useState, useContext } from "react";
+
+
+import JoinGroup from "./JoinGroup"; // তোমার custom hook বা service
+
+import { Link, useNavigate, useParams } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 
 const Details = () => {
@@ -13,6 +15,7 @@ const Details = () => {
   const { id } = useParams();
   const [group, setGroup] = useState(null);
 
+  // data featch
   useEffect(() => {
     fetch("/data.json")
       .then((res) => res.json())
@@ -22,17 +25,17 @@ const Details = () => {
       });
   }, [id]);
 
+//joine button han
   const handleJoin = () => {
     if (!user) {
-      // ইউজার লগইন না থাকলে register পেজে নেভিগেট করবে
       navigate("/register");
       return;
     }
-    // লগইন থাকলে জয়েন ফাংশন কল করবে
     joinGroup(group);
-    alert("🚀 You’ve joined the group!");
+    alert(" You’ve joined the group!");
   };
 
+  // loading
   if (!group) {
     return (
       <div className="min-h-screen flex justify-center items-center">
@@ -40,6 +43,9 @@ const Details = () => {
       </div>
     );
   }
+
+
+  const isExpired = new Date(group.startDate) < new Date();
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
@@ -52,15 +58,24 @@ const Details = () => {
       <p className="text-blue-600 font-semibold mb-4">
         ক্যাটাগরি: {group.category}
       </p>
-      <p className="text-gray-700 text-lg">{group.description}</p>
+      <p className="text-gray-700 text-lg mb-4">{group.description}</p>
+      <p className="text-sm text-gray-500 mb-6">
+        Start Date: {group.startDate}
+      </p>
 
       <div className="mt-6 flex items-center gap-4">
-        <button
-          onClick={handleJoin}
-          className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-        >
-          Join Group
-        </button>
+        {isExpired ? (
+          <p className="text-red-500 font-semibold text-lg">
+             This group is no longer active.
+          </p>
+        ) : (
+          <button
+            onClick={handleJoin}
+            className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+          >
+            Join Group
+          </button>
+        )}
 
         <Link
           to="/"
