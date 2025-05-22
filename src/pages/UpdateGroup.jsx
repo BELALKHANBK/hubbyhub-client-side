@@ -112,12 +112,12 @@ const UpdateGroup = () => {
         <input
           value={group.userName}
           readOnly
-          className="w-full border p-2 rounded bg-gray-100"
+          className="w-full border p-2 rounded bg-gray-500"
         />
         <input
           value={group.userEmail}
           readOnly
-          className="w-full border p-2 rounded bg-gray-100"
+          className="w-full border p-2 rounded bg-gray-500"
         />
 
         <button type="submit" className="w-full bg-green-600 text-white p-2 rounded">

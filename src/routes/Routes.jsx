@@ -11,6 +11,7 @@ import MyGroup from "../pages/MyGroup";
 import Deatils from "../pages/Deatils";
 import Update from "../pages/UpDate";
 import UpdateGroup from "../pages/UpdateGroup";
+import TestAnimation from "../components/TestAnimation";
 
 
 
@@ -55,6 +56,10 @@ const router = createBrowserRouter([
          path:"/updateGro/:id",
          Component:UpdateGroup
 
+      },
+      {
+        path:'test',
+        Component:TestAnimation
       }
     ]
   },

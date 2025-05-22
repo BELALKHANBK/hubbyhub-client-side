@@ -1,29 +1,43 @@
-import React from 'react';
+import { Slide, Fade, Zoom } from "react-awesome-reveal";
 
 const WhyChooseUs = () => {
-    return (
-        <div>
-            <section className="py-12 bg-[#f0f9ff] text-gray-800">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-6">🌟 Why Choose HobbyHub?</h2>
-        <div className="grid md:grid-cols-3 gap-6 text-center">
-          <div className="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
-            <h3 className="text-xl font-semibold mb-2">Find Your People</h3>
-            <p>Connect with hobby enthusiasts in your area who share your passion.</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
-            <h3 className="text-xl font-semibold mb-2">Easy Group Creation</h3>
-            <p>Create your own hobby group and start meeting like-minded friends.</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
-            <h3 className="text-xl font-semibold mb-2">Stay Active & Inspired</h3>
-            <p>Join ongoing groups and stay motivated to explore your hobbies.</p>
-          </div>
-        </div>
-      </div>
-    </section> 
-        </div>
-    );
+  return (
+    <div className="text-center py-10 px-4 bg-white dark:bg-gray-900 dark:text-white">
+      {/* Slide Animation */}
+      <Slide
+        direction="left"   // কোন দিক থেকে আসবে
+        delay={30}         // ৩০০ মিলিসেকেন্ড দেরি করে শুরু
+        duration={10}     // ১ সেকেন্ড ধরে চলবে
+        triggerOnce={false} // বারবার চলবে
+      >
+        <h2 className="text-3xl font-bold text-blue-600 mb-4">Why Choose HobbyHub?</h2>
+      </Slide>
+
+      {/* Fade Animation */}
+      <Fade
+        delay={500}
+        duration={1200}
+        triggerOnce={false}
+      >
+        <p className="text-gray-700 dark:text-gray-300 mb-6 max-w-xl mx-auto">
+          HobbyHub connects like-minded people based on shared passions. Join groups, make friends, and stay inspired!
+        </p>
+      </Fade>
+
+      {/* Zoom Animation */}
+      <Zoom
+        delay={700}
+        duration={800}
+        triggerOnce={false}
+      >
+        <img
+          src="https://i.ibb.co/tpDSffqW/download-1.jpg"
+          alt="Join now"
+          className="rounded-xl shadow-lg mx-auto w-full max-w-md"
+        />
+      </Zoom>
+    </div>
+  );
 };
 
 export default WhyChooseUs;

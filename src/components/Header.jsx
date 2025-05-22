@@ -2,9 +2,10 @@
 import { useState, useContext } from 'react';
 import { FaBars, FaTimes, FaSignOutAlt } from 'react-icons/fa';
 import { AuthContext } from '../provider/AuthContext';
-import { useTheme } from './ThimeProvider'; // ✅ Import Theme context
-import { Link, NavLink } from 'react-router';
 
+import { Link, NavLink } from 'react-router';
+import { useTheme } from "../components/ThimeProvider";
+import { FaSun, FaMoon } from "react-icons/fa";
 
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
@@ -25,7 +26,7 @@ const Header = () => {
   );
 
   return (
-    <nav className="bg-white dark:bg-gray-900 shadow-md text-black dark:text-white px-4 py-3">
+    <nav className="bg-white dark:bg-gray-900 text-black dark:text-white px-4 py-3">
       <div className="container mx-auto flex justify-between items-center">
         <Link to="/" className="text-2xl font-bold text-blue-600">HobbyHub</Link>
 
@@ -44,12 +45,12 @@ const Header = () => {
         {/* Auth & Theme Area Desktop */}
         <div className="hidden md:flex items-center gap-4">
           {/*  Dark Mode Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="px-2 py-1 rounded bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
-          >
-            {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
-          </button>
+            <button
+        onClick={toggleTheme}
+        className="p-2 text-lg rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+      >
+        {theme === "dark" ? <FaSun /> : <FaMoon />}
+      </button>
 
           {user ? (
             <>

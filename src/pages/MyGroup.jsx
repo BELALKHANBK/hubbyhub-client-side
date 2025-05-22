@@ -63,7 +63,7 @@ const MyGroup = () => {
 
   return (
     <div className="p-4">
-      <h2 className="text-3xl font-bold mb-6 text-center">📋 My Created Groups</h2>
+      <h2 className="text-3xl font-bold mb-6 text-center"> My Created Groups</h2>
 
       {groups.length === 0 ? (
         <p className="text-center text-gray-500">You haven't created any groups yet.</p>
