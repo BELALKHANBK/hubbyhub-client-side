@@ -11,6 +11,8 @@ const Home = () => {
         <Bannar/>
         <Feature/>
         <WhyChooseUs/>
+     
+
       </div>
       <section className="bg-gradient-to-r from-blue-100 to-white py-12 text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-blue-600 mb-4">Welcome to HobbyHub</h1>

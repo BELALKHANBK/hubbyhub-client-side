@@ -1,12 +1,18 @@
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel } from "react-responsive-carousel";
 
+
 const Bannar = () => {
+
+  
   return (
 
 
   
     <div className="mt-4 p-8 max-w-6xl mx-auto px-4">
+          {/* Theme Toggle Button */}
+    
+    
       <Carousel
         autoPlay
         infiniteLoop

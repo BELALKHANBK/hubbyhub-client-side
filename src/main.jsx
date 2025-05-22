@@ -6,14 +6,17 @@ import { RouterProvider,
 } from "react-router";
 import router from './routes/Routes.jsx';
 import AuthProvider from './provider/AuthProvider.jsx';
+import ThimeProvider from './components/ThimeProvider.jsx';
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
  
-    <AuthProvider>
+ <ThimeProvider>
+     <AuthProvider>
       <RouterProvider router={router}/>
     </AuthProvider>
+ </ThimeProvider>
   
   </StrictMode>,
 )

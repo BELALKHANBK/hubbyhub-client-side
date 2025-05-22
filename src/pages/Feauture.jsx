@@ -1,56 +1,51 @@
-// src/components/Feature.jsx
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 
-import { AuthContext } from "../provider/AuthContext";
-import { useNavigate } from "react-router";
-
-const Feature = () => {
+const Feauture = () => {
   const [groups, setGroups] = useState([]);
-  const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("/data.json")
-      .then((res) => res.json())
-      .then((data) => setGroups(data.slice(0, 6)));
+    fetch("http://localhost:5000/groups") // বা যেটা তোমার API URL
+      .then(res => res.json())
+      .then(data => {
+        const today = new Date();
+        const filtered = data.filter(group => new Date(group.startDate) > today);
+        setGroups(filtered.slice(0, 6)); // সর্বোচ্চ ৬টা
+      });
   }, []);
-
-  const handleDetailsClick = (id) => {
-    if (!user) {
-      navigate("/register");
-    } else {
-      navigate(`/deatils/${id}`);
-    }
-  };
 
   return (
     <section className="py-12 max-w-6xl mx-auto px-4">
       <h2 className="text-3xl font-bold text-center text-green-600 mb-8">
-        Featured Groups
+        🌟 Featured Groups
       </h2>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {groups.map((group) => (
+        {groups.map(group => (
           <div
-            key={group.id}
-            className="bg-white rounded-lg shadow p-4 hover:shadow-md transition"
+            key={group._id}
+            className="bg-white dark:bg-gray-800 rounded-lg shadow p-4"
           >
             <img
-              src={group.image}
-              alt={group.name}
+              src={group.imageUrl}
+              alt={group.groupName}
               className="h-40 w-full object-cover rounded"
             />
-            <h3 className="mt-4 text-xl font-semibold text-gray-700">
-              {group.name}
+            <h3 className="mt-4 text-xl font-semibold text-gray-800 dark:text-white">
+              {group.groupName}
             </h3>
-            <p className="text-gray-500 text-sm">{group.category}</p>
-            <p className="text-gray-600 mt-2">{group.description}</p>
-            <button
-              onClick={() => handleDetailsClick(group.id)}
-              className="inline-block mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+            <p className="text-gray-600 dark:text-gray-300 text-sm">{group.hobbyCategory}</p>
+            <p className="text-gray-700 dark:text-gray-400 mt-2">{group.description}</p>
+            <p className="text-xs mt-1 text-gray-500 dark:text-gray-400">
+              Start Date: {group.startDate}
+            </p>
+            <Link
+              to={`/details/${group._id}`}
+              className="inline-block mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
             >
               Details
-            </button>
+            </Link>
           </div>
         ))}
       </div>
@@ -58,4 +53,4 @@ const Feature = () => {
   );
 };
 
-export default Feature;
+export default Feauture;

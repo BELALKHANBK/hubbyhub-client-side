@@ -1,11 +1,10 @@
-
+// src/pages/Details.jsx
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
 import { useEffect, useState, useContext } from "react";
-
-
-import JoinGroup from "./JoinGroup"; // তোমার custom hook বা service
-
-import { Link, useNavigate, useParams } from "react-router";
+import JoinGroup from "./JoinGroup";
 import { AuthContext } from "../provider/AuthContext";
+import { Link, useNavigate, useParams } from "react-router";
 
 const Details = () => {
   const { user } = useContext(AuthContext);
@@ -15,7 +14,6 @@ const Details = () => {
   const { id } = useParams();
   const [group, setGroup] = useState(null);
 
-  // data featch
   useEffect(() => {
     fetch("/data.json")
       .then((res) => res.json())
@@ -25,7 +23,6 @@ const Details = () => {
       });
   }, [id]);
 
-//joine button han
   const handleJoin = () => {
     if (!user) {
       navigate("/register");
@@ -35,7 +32,6 @@ const Details = () => {
     alert(" You’ve joined the group!");
   };
 
-  // loading
   if (!group) {
     return (
       <div className="min-h-screen flex justify-center items-center">
@@ -43,9 +39,6 @@ const Details = () => {
       </div>
     );
   }
-
-
-  const isExpired = new Date(group.startDate) < new Date();
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
@@ -58,24 +51,17 @@ const Details = () => {
       <p className="text-blue-600 font-semibold mb-4">
         ক্যাটাগরি: {group.category}
       </p>
-      <p className="text-gray-700 text-lg mb-4">{group.description}</p>
-      <p className="text-sm text-gray-500 mb-6">
-        Start Date: {group.startDate}
-      </p>
+      <p className="text-gray-700 text-lg">{group.description}</p>
 
       <div className="mt-6 flex items-center gap-4">
-        {isExpired ? (
-          <p className="text-red-500 font-semibold text-lg">
-             This group is no longer active.
-          </p>
-        ) : (
-          <button
-            onClick={handleJoin}
-            className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-          >
-            Join Group
-          </button>
-        )}
+        <button
+  data-tooltip-id="join-tooltip"
+  data-tooltip-content={user ? "Click to join!" : "Please login first!"}
+  onClick={handleJoin}
+>
+  Join Group
+</button>
+<Tooltip id="join-tooltip" />
 
         <Link
           to="/"
