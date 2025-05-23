@@ -27,13 +27,13 @@ const AllGroup = () => {
     const alreadyJoined = stored.find(item => item._id === group._id);
 
     if (alreadyJoined) {
-      Swal.fire("Already Joined", "আপনি ইতিমধ্যেই এই গ্রুপে জয়েন করেছেন!", "info");
+      Swal.fire("Already Joined", "already join group", "info");
       return;
     }
 
     stored.push(group);
     localStorage.setItem("joinedGroups", JSON.stringify(stored));
-    Swal.fire("Joined!", "গ্রুপে জয়েন সফল হয়েছে।", "success");
+    Swal.fire("Joined!", "group join successful", "success");
   };
 
   //jodhi user login nathake tahole 
@@ -49,7 +49,7 @@ const AllGroup = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <h2 className="text-3xl font-bold text-center mb-8 dark:text-white"> All Group</h2>
+      <h2 className="text-3xl font-bold text-center mb-8 dark:text-blue-800"> All Group</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {groups.map(group => {
@@ -81,7 +81,7 @@ const AllGroup = () => {
 
               <div className="mt-4 flex flex-col gap-2">
                 {isExpired ? (
-                  <p className="text-red-500 font-medium text-center">⛔ এই গ্রুপের সময়সীমা শেষ</p>
+                  <p className="text-red-500 font-medium text-center"> এই গ্রুপের সময়সীমা শেষ</p>
                 ) : (
                   <>
                     <Link

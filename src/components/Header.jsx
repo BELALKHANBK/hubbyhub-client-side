@@ -1,18 +1,42 @@
 // src/components/Header.jsx
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { FaBars, FaTimes, FaSignOutAlt, FaSun, FaMoon, FaTimesCircle } from 'react-icons/fa';
 import { AuthContext } from '../provider/AuthContext';
 import { Typewriter } from 'react-simple-typewriter';
-import { useTheme } from "./ThimeProvider";
+
 import Pic from '../assets/download.png';
 import { Link, NavLink } from 'react-router';
 
 
 const Header = () => {
+    const [theme, setTheme] = useState('light');
+
+    useEffect(() => {
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+
+        if(savedTheme) {
+          setTheme(savedTheme);
+        }else if(systemPrefersDark){
+            setTheme('dark')
+        }
+    }, []);
+
+    useEffect(()=>{
+        const html = document.documentElement;
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme)
+    },[theme]);
+
+    const toggleTheme = () => {
+        setTheme(theme === 'light' ? 'dark' : 'light')
+    }
+
+  //
   const { user, signOutUser } = useContext(AuthContext);
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  
 
   const navLinks = (
     <>
@@ -36,7 +60,7 @@ const Header = () => {
   );
 
   return (
-    <nav className="bg-white dark:bg-gray-900 text-black dark:text-white px-4 py-3 sticky top-0 z-50 shadow">
+    <nav className=" dark:bg-gray-900 text-black dark:text-white px-4 py-3 sticky top-0 z-50 shadow">
       <div className="container  mx-auto flex justify-between items-center">
         <h1 className="text-xl w-20 lg:text-xl items-center flex font-bold text-blue-600">
           <img className="w-14 h-14 rounded-full mr-2" src={Pic} alt="logo" />
@@ -58,12 +82,15 @@ const Header = () => {
 
         {/* Theme Toggle + User Section (Desktop) */}
         <div className="hidden md:flex items-center gap-4">
-          <button
-            onClick={toggleTheme}
-            className="p-2 text-lg rounded hover:bg-gray-200 dark:hover:bg-gray-700"
-          >
-            {theme === "dark" ? <FaSun /> : <FaMoon />}
-          </button>
+         
+{/* Toggle Button */}
+                <button
+                    onClick={toggleTheme}
+                    className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                >
+                    {theme === 'dark' ? '🌞' : '🌙'}
+                </button>
 
           {user ? (
             <>
@@ -107,11 +134,12 @@ const Header = () => {
         <div className="md:hidden flex flex-col items-center gap-4 mt-3">
           {navLinks}
           <button
-            onClick={toggleTheme}
-            className="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
-          >
-            {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
-          </button>
+                    onClick={toggleTheme}
+                    className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                >
+                    {theme === 'dark' ? '🌞' : '🌙'}
+                </button>
           {user ? (
             <>
               <div onClick={() => setModalOpen(true)} className="relative group cursor-pointer">

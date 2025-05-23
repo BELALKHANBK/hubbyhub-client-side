@@ -7,7 +7,7 @@ import Feature from "./Feauture";
 
 const Home = () => {
   return (
-    <div className="min-h-screen -mt-4 bg-gray-50 dark:bg-gray-900 dark:text-white">
+    <div className="min-h-screen -mt-4   dark:text-white">
       {/* Banner Section */}
       <section className="w-full flex flex-col-reverse md:flex-row items-center justify-between px-4 gap-6">
   {/* Text Section */}

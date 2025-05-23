@@ -67,7 +67,7 @@ const MyGroup = () => {
   };
 
   return (
-    <div className="p-4 min-h-screen dark:bg-gray-900 dark:text-white">
+    <div className="p-4 min-h-screen  light:text-white">
       <h2 className="text-3xl font-bold mb-6 text-center"> My Created Groups</h2>
 
       {groups.length === 0 ? (
@@ -79,12 +79,12 @@ const MyGroup = () => {
           {groups.map(group => (
             <div
               key={group._id}
-              className="border rounded-xl shadow-lg p-4 bg-white dark:bg-gray-800"
+              className="border rounded-xl shadow-lg p-4"
             >
               <img
                 src={group.imageUrl}
                 alt={group.groupName}
-                className="w-full h-48 object-cover rounded mb-4"
+                className="w-full h-48 object-cover rounded mb-4 hover:shadow-2xs"
               />
               <h3 className="text-xl font-bold mb-1">{group.groupName}</h3>
               <p><span className="font-semibold">Hobby:</span> {group.hobbyCategory}</p>
