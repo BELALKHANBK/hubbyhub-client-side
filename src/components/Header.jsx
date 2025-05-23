@@ -60,7 +60,7 @@ const Header = () => {
   );
 
   return (
-    <nav className=" dark:bg-gray-900 text-black dark:text-white px-4 py-3 sticky top-0 z-50 shadow">
+    <nav className="bg-white dark:bg-gray-900 text-black dark:text-white px-4 py-3 sticky top-0 z-50 shadow">
       <div className="container  mx-auto flex justify-between items-center">
         <h1 className="text-xl w-20 lg:text-xl items-center flex font-bold text-blue-600">
           <img className="w-14 h-14 rounded-full mr-2" src={Pic} alt="logo" />

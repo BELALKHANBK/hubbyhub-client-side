@@ -70,13 +70,10 @@ async function run() {
                 const result = await groupsCollection.updateOne({ _id: new ObjectId(id) }, { $set: updatedGroup });
                 res.send(result);
             } catch (error) {
-                console.error("Error updating group:", error.message); // ✅ এই log দেখো
+                console.error("Error updating group:", error.message); // 
                 res.status(500).json({ error: "Update failed" });
             }
         });
-
-
-
 
         console.log(" MongoDB connected and routes are working.");
     } catch (err) {
