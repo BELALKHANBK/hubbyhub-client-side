@@ -2,10 +2,11 @@
 import { useState, useContext } from 'react';
 import { FaBars, FaTimes, FaSignOutAlt } from 'react-icons/fa';
 import { AuthContext } from '../provider/AuthContext';
-
+import { Typewriter } from 'react-simple-typewriter';
 import { Link, NavLink } from 'react-router';
 import { useTheme } from "../components/ThimeProvider";
 import { FaSun, FaMoon } from "react-icons/fa";
+import Pic from'../assets/download.png'
 
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
@@ -28,8 +29,21 @@ const Header = () => {
   return (
     <nav className="bg-white dark:bg-gray-900 text-black dark:text-white px-4 py-3">
       <div className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold text-blue-600">HobbyHub</Link>
-
+       {/*  <Link to="/" className="text-2xl font-bold text-blue-600">HobbyHub</Link> */}
+ 
+      <h1 className="text-xl lg:text-xl items-center flex md:text-xl w-30 font-bold text-blue-600">
+        <img className='w-16 h-16 rounded-4xl' src={Pic} alt=''/>
+        <Typewriter 
+          words={['HOBBYHUB',]}
+          loop={true}
+          cursor
+          cursorStyle="_"
+          typeSpeed={70}
+          deleteSpeed={50}
+          delaySpeed={1000}
+        />
+      </h1>
+  
         {/* Desktop Menu */}
         <div className="hidden md:flex gap-6 items-center text-gray-700 dark:text-gray-300">
           {navLinks}

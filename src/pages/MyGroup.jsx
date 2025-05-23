@@ -3,25 +3,25 @@ import Swal from "sweetalert2";
 import { AuthContext } from "../provider/AuthContext";
 import { useNavigate } from "react-router";
 
-
 const MyGroup = () => {
   const { user } = useContext(AuthContext);
   const [groups, setGroups] = useState([]);
   const navigate = useNavigate();
 
+  //  গ্রুপ লোড
   useEffect(() => {
     const fetchGroups = async () => {
       try {
         const res = await fetch("http://localhost:5000/groups");
         const data = await res.json();
 
-        //  Email মিলানোর সময় case insensitive করে নিচ্ছি
         const myGroups = data.filter(
           g => g.userEmail?.toLowerCase() === user.email?.toLowerCase()
         );
         setGroups(myGroups);
       } catch (error) {
         console.error("Error fetching groups:", error);
+        Swal.fire("Error", "Failed to load your groups", "error");
       }
     };
 
@@ -30,6 +30,7 @@ const MyGroup = () => {
     }
   }, [user]);
 
+  //  ডিলিট হ্যান্ডলার
   const handleDelete = async (id) => {
     const result = await Swal.fire({
       title: 'Are you sure?',
@@ -50,23 +51,29 @@ const MyGroup = () => {
         if (data.deletedCount > 0) {
           Swal.fire("Deleted!", "Your group has been deleted.", "success");
           setGroups(prev => prev.filter(group => group._id !== id));
+        } else {
+          Swal.fire("Error", "Failed to delete the group.", "error");
         }
       } catch (error) {
         console.error("Error deleting group:", error);
+        Swal.fire("Error", "Something went wrong while deleting.", "error");
       }
     }
   };
 
+  //  আপডেট রিডাইরেক্ট
   const handleUpdate = (id) => {
     navigate(`/updateGro/${id}`);
   };
 
   return (
-    <div className="p-4">
+    <div className="p-4 min-h-screen dark:bg-gray-900 dark:text-white">
       <h2 className="text-3xl font-bold mb-6 text-center"> My Created Groups</h2>
 
       {groups.length === 0 ? (
-        <p className="text-center text-gray-500">You haven't created any groups yet.</p>
+        <p className="text-center text-gray-500 dark:text-gray-400">
+          You haven't created any groups yet.
+        </p>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {groups.map(group => (
@@ -92,13 +99,13 @@ const MyGroup = () => {
                   onClick={() => handleUpdate(group._id)}
                   className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded"
                 >
-                  Update
+                   Update
                 </button>
                 <button
                   onClick={() => handleDelete(group._id)}
                   className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
                 >
-                  Delete
+                   Delete
                 </button>
               </div>
             </div>

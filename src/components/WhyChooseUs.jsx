@@ -5,12 +5,14 @@ const WhyChooseUs = () => {
     <div className="text-center py-10 px-4 bg-white dark:bg-gray-900 dark:text-white">
       {/* Slide Animation */}
       <Slide
-        direction="left"   // কোন দিক থেকে আসবে
-        delay={30}         // ৩০০ মিলিসেকেন্ড দেরি করে শুরু
-        duration={10}     // ১ সেকেন্ড ধরে চলবে
-        triggerOnce={false} // বারবার চলবে
+        direction="left"    
+        delay={300}         
+        duration={1000}    
+        triggerOnce={false}
       >
-        <h2 className="text-3xl font-bold text-blue-600 mb-4">Why Choose HobbyHub?</h2>
+        <h2 className="text-3xl font-bold text-blue-600 mb-4">
+          Why Choose HobbyHub?
+        </h2>
       </Slide>
 
       {/* Fade Animation */}

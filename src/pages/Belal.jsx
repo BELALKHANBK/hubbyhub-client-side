@@ -1,22 +1,16 @@
-// src/components/Feature.jsx
+// src/components/Belal.jsx
 import { useEffect, useState } from "react";
-
 
 import { AuthContext } from "../provider/AuthContext";
 
-
 const Belal = () => {
   const [groups, setGroups] = useState([]);
-  
- 
 
   useEffect(() => {
     fetch("/data.json")
       .then((res) => res.json())
       .then((data) => setGroups(data.slice(0, 6)));
   }, []);
-
- 
 
   return (
     <section className="py-12 max-w-6xl mx-auto px-4">
@@ -39,7 +33,6 @@ const Belal = () => {
             </h3>
             <p className="text-gray-500 text-sm">{group.category}</p>
             <p className="text-gray-600 mt-2">{group.description}</p>
-            
           </div>
         ))}
       </div>

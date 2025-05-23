@@ -1,18 +1,9 @@
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel } from "react-responsive-carousel";
 
-
 const Bannar = () => {
-
-  
   return (
-
-
-  
-    <div className="mt-4 p-8 max-w-6xl mx-auto px-4">
-         
-    
-    
+    <div className="mt-4 p-4 sm:p-6 md:p-8 max-w-7xl mx-auto overflow-hidden">
       <Carousel
         autoPlay
         infiniteLoop
@@ -26,9 +17,9 @@ const Bannar = () => {
           <img
             src="https://images.unsplash.com/photo-1557682250-33bd709cbe85"
             alt="Drawing & Painting"
-            className="h-[400px] w-60 object-cover rounded-5xl"
+            className="w-full h-[180px] sm:h-[250px] md:h-[350px] lg:h-[450px] object-cover rounded-xl"
           />
-          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded">
+          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded text-xs sm:text-sm md:text-base">
              Express your creativity with local artists!
           </div>
         </div>
@@ -36,9 +27,9 @@ const Bannar = () => {
           <img
             src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d"
             alt="Hiking"
-            className="h-[400px] w-full object-cover rounded-xl"
+            className="w-full h-[180px] sm:h-[250px] md:h-[350px] lg:h-[450px] object-cover rounded-xl"
           />
-          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded">
+          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded text-xs sm:text-sm md:text-base">
              Explore nature with weekend hiking groups!
           </div>
         </div>
@@ -46,9 +37,9 @@ const Bannar = () => {
           <img
             src="https://i.ibb.co/Q3L3WCBR/download.jpg"
             alt="Gaming"
-            className="h-[400px] w-full object-cover rounded-xl"
+            className="w-full h-[180px] sm:h-[250px] md:h-[350px] lg:h-[450px] object-cover rounded-xl"
           />
-          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded">
+          <div className="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-4 py-2 rounded text-xs sm:text-sm md:text-base">
              Meet fellow gamers and play together!
           </div>
         </div>

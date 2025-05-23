@@ -1,5 +1,6 @@
+import { Typewriter } from 'react-simple-typewriter';
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link } from 'react-router';
 
 
 const Feature = () => {
@@ -11,24 +12,33 @@ const Feature = () => {
       .then(data => {
         const today = new Date();
 
-        // Start Date 
+        // Filter future groups only
         const ongoing = data.filter(group => {
           const date = new Date(group.startDate);
           return date > today;
         });
 
-        // 6 ta group dekhar
-        setGroups(ongoing.slice(0, 6));
+        setGroups(ongoing.slice(0, 6)); // Show only first 6 groups
       });
   }, []);
 
   return (
     <section className="py-12 max-w-6xl mx-auto px-4">
-      <h2 className="text-3xl font-bold text-center text-green-600 mb-8">
-         Brows Groups
-      </h2>
+      <div className="text-center mt-10">
+        <h1 className="text-3xl md:text-5xl font-bold text-white">
+          <Typewriter
+            words={['Make A New Group', 'Join Local Hobby Groups', 'Make New Friends']}
+            loop={true}
+            cursor
+            cursorStyle="_"
+            typeSpeed={70}
+            deleteSpeed={50}
+            delaySpeed={1000}
+          />
+        </h1>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-10">
         {groups.map(group => (
           <div key={group._id} className="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
             <img
