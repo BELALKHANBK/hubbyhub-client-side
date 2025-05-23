@@ -12,6 +12,7 @@ import Deatils from "../pages/Deatils";
 import Update from "../pages/UpDate";
 import UpdateGroup from "../pages/UpdateGroup";
 import TestAnimation from "../components/TestAnimation";
+import PagesError from "../pages/PagesError";
 
 
 
@@ -62,7 +63,12 @@ const router = createBrowserRouter([
         Component:TestAnimation
       }
     ]
+  
   },
+  {
+    path:'*',
+    Component:PagesError
+  }
 
 ]);
 

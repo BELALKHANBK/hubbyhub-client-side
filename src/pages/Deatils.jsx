@@ -37,7 +37,7 @@ const Deatils = () => {
 
     Swal.fire("Success!", "You’ve successfully joined the group.", "success");
 
-    navigate("/allgroup"); // 🔁 Navigate after successful join
+    navigate("/allgroup"); //  Navigate after successful join
   };
 
   if (!group) {

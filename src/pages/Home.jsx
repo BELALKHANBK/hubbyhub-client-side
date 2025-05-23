@@ -45,7 +45,7 @@ const Home = () => {
       </div>
 
       {/* Static Section 1 */}
-      <section className="bg-gradient-to-r from-blue-100 to-white py-12 text-center px-4">
+      <section className="bg-gradient-to-r from-blue-100 text-black to-white py-12 text-center px-4">
         <h1 className="text-3xl md:text-4xl font-bold text-blue-600 mb-4">
           Welcome to HobbyHub
         </h1>
@@ -55,7 +55,7 @@ const Home = () => {
       </section>
 
       {/* Static Section 2 */}
-      <section className="bg-blue-100 py-10 px-4 text-center">
+      <section className="bg-blue-100 text-black py-10 px-4 text-center">
         <h2 className="text-xl md:text-2xl font-semibold mb-2">
           Build Real Friendships
         </h2>
@@ -65,7 +65,7 @@ const Home = () => {
       </section>
 
       {/* Static Section 3 */}
-      <section className="bg-white py-10 px-4 text-center">
+      <section className="bg-white py-10 text-black px-4 text-center">
         <h2 className="text-xl md:text-2xl font-semibold mb-2">
           Organize Regular Meetups
         </h2>

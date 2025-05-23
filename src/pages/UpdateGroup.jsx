@@ -7,20 +7,20 @@ const UpdateGroup = () => {
   const navigate = useNavigate();
   const [group, setGroup] = useState(null);
 
-  //  নির্দিষ্ট গ্রুপের ডেটা লোড করা
+  //  group load data
   useEffect(() => {
     fetch(`http://localhost:5000/groups/${id}`)
       .then(res => res.json())
       .then(data => setGroup(data));
   }, [id]);
 
-  //  ইনপুট চেঞ্জ হ্যান্ডলার
+  // input handele changs
   const handleChange = e => {
     const { name, value } = e.target;
     setGroup(prev => ({ ...prev, [name]: value }));
   };
 
-  // 📨 সাবমিট করলে PUT রিকুয়েস্ট পাঠাবে
+  // submit korle put patabe
   const handleSubmit = async e => {
     e.preventDefault();
     const { _id, ...updateData } = group;
@@ -46,12 +46,12 @@ const UpdateGroup = () => {
   };
 
   if (!group) {
-    return <p className="text-center mt-10 text-lg"> গ্রুপ লোড হচ্ছে...</p>;
+    return <p className="text-center mt-10 text-lg"> Loading...</p>;
   }
 
   return (
     <div className="max-w-lg mx-auto mt-8 bg-white p-6 rounded shadow dark:bg-gray-800 dark:text-white">
-      <h2 className="text-2xl font-bold mb-4 text-center">গ্রুপ আপডেট করুন</h2>
+      <h2 className="text-2xl font-bold mb-4 text-center">Update</h2>
       <form onSubmit={handleSubmit} className="space-y-3">
         <input
           name="groupName"

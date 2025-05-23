@@ -1,5 +1,7 @@
+// src/components/CreateGroup.jsx
 import { useState, useContext } from "react";
 import Swal from "sweetalert2";
+
 import { AuthContext } from "../provider/AuthContext";
 import { useNavigate } from "react-router";
 
@@ -17,75 +19,74 @@ const CreateGroup = () => {
     imageUrl: ""
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(""); // Clear previous error
-
+    setError("");
     if (!user) {
-      setError("Please login to create a group.");
+      setError("Please Login");
       return;
     }
-
     if (parseInt(form.maxMembers) <= 0) {
-      setError("Max Members must be greater than 0.");
+      setError("Max Members 1");
       return;
     }
 
+    setLoading(true);
     try {
       const payload = {
         ...form,
         userName: user.displayName,
         userEmail: user.email
       };
-
       const res = await fetch("http://localhost:5000/groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-
-      if (!res.ok) throw new Error("Failed to create group");
-
+      if (!res.ok) throw new Error("group not create");
       await res.json();
-      Swal.fire("Successful!", "Your group has been created.", "success");
+      Swal.fire("successs!", "group create successful", "success");
       navigate("/mygroup");
     } catch (err) {
       console.error(err);
-      setError(err.message || "Something went wrong.");
+      setError(err.message || "please current information");
+    } finally {
+      setLoading(false);
     }
   };
 
-  // Show message if user is not logged in
   if (!user) {
     return (
-      <div className="max-w-lg mx-auto p-6 mt-6 bg-white dark:bg-gray-900 dark:text-white rounded shadow">
+      <div className="max-w-md mx-auto p-6 mt-6 bg-white dark:bg-gray-900 dark:text-white rounded shadow">
         <h2 className="text-2xl font-bold mb-4 text-center">Create a New Hobby Group</h2>
-        <p className="text-red-500 text-center">গ্রুপ তৈরি করতে হলে আপনাকে লগইন করতে হবে।</p>
+        <p className="text-red-500 text-center">group create korte login korun।</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-lg mx-auto p-6 mt-6 bg-white dark:bg-gray-900 dark:text-white rounded shadow">
+    <div className="max-w-md mx-auto p-6 mt-6 bg-white dark:bg-gray-900 dark:text-white rounded shadow">
       <h2 className="text-2xl font-bold mb-4 text-center">Create a New Hobby Group</h2>
       {error && <p className="text-red-500 mb-2">{error}</p>}
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input
           name="groupName"
+          value={form.groupName}
           onChange={handleChange}
           placeholder="Group Name"
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
         <select
           name="hobbyCategory"
+          value={form.hobbyCategory}
           onChange={handleChange}
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
@@ -98,67 +99,54 @@ const CreateGroup = () => {
           <option>Music</option>
           <option>Gardening</option>
         </select>
-
         <textarea
           name="description"
+          value={form.description}
           onChange={handleChange}
           placeholder="Group Description"
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
         <input
           name="meetingLocation"
+          value={form.meetingLocation}
           onChange={handleChange}
           placeholder="Meeting Location"
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
         <input
           name="maxMembers"
           type="number"
           min="1"
+          value={form.maxMembers}
           onChange={handleChange}
           placeholder="Max Members"
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
         <input
           name="startDate"
           type="date"
+          value={form.startDate}
           onChange={handleChange}
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
         <input
           name="imageUrl"
+          value={form.imageUrl}
           onChange={handleChange}
           placeholder="Image URL"
           required
           className="w-full border p-2 rounded bg-white dark:bg-gray-800"
         />
-
-        <input
-          name="userName"
-          value={user?.displayName || ""}
-          readOnly
-          className="w-full border p-2 rounded bg-gray-100 dark:bg-gray-700"
-        />
-        <input
-          name="userEmail"
-          value={user?.email || ""}
-          readOnly
-          className="w-full border p-2 rounded bg-gray-100 dark:bg-gray-700"
-        />
-
         <button
           type="submit"
+          disabled={loading}
           className="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded"
         >
-          ➕ Create Group
+          {loading ? "Creating..." : "➕ Create Group"}
         </button>
       </form>
     </div>

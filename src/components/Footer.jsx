@@ -41,7 +41,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-gray-300 dark:border-gray-700 mt-6 pt-4 text-center text-sm">
-        &copy; {new Date().getFullYear()} HobbyHub. All rights reserved.
+        &copy; {new Date().getFullYear()} HobbyHub. All rights reserved.Developer by Belal khan
       </div>
     </footer>
   );
