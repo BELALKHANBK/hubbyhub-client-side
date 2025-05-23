@@ -8,7 +8,7 @@ const MyGroup = () => {
   const [groups, setGroups] = useState([]);
   const navigate = useNavigate();
 
-  //  গ্রুপ লোড
+  //  load
   useEffect(() => {
     const fetchGroups = async () => {
       try {
@@ -30,7 +30,7 @@ const MyGroup = () => {
     }
   }, [user]);
 
-  //  ডিলিট হ্যান্ডলার
+  // delete handele
   const handleDelete = async (id) => {
     const result = await Swal.fire({
       title: 'Are you sure?',
@@ -61,7 +61,7 @@ const MyGroup = () => {
     }
   };
 
-  //  আপডেট রিডাইরেক্ট
+  //  update derectriri
   const handleUpdate = (id) => {
     navigate(`/updateGro/${id}`);
   };

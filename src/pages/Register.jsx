@@ -1,19 +1,18 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  createUserWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  updateProfile,
-} from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import auth from "../firebase/firebase.config";
 import { FaRegEyeSlash, FaRegEye } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { AuthContext } from "../provider/AuthContext";
+
 
 const Register = () => {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+
+  const { googleLogin } = useContext(AuthContext);
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -39,11 +38,9 @@ const Register = () => {
       });
   };
 
-  // Google Sign-In
-  const googleProvider = new GoogleAuthProvider();
-
+  // ✅ Google Sign-In using Context
   const signInGoogle = () => {
-    signInWithPopup(auth, googleProvider)
+    googleLogin()
       .then((result) => {
         console.log("Google sign-in success", result.user);
         navigate("/");

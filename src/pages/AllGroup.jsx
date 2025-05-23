@@ -26,25 +26,25 @@ const AllGroup = () => {
     const alreadyJoined = stored.find(item => item._id === group._id);
 
     if (alreadyJoined) {
-      Swal.fire("Already Joined", "তুমি ইতোমধ্যে এই গ্রুপে জয়েন করেছো!", "info");
+      Swal.fire("Already Joined", "Already join group!", "info");
       return;
     }
 
     stored.push(group);
     localStorage.setItem("joinedGroups", JSON.stringify(stored));
-    Swal.fire("Joined!", "তুমি সফলভাবে গ্রুপে জয়েন করেছো।", "success");
+    Swal.fire("Joined!", "group join successfuly।", "success");
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <h2 className="text-3xl font-bold text-center mb-8">সকল গ্রুপ</h2>
+      <h2 className="text-3xl font-bold text-center mb-8">All Group</h2>
 
-      {/* রেস্পনসিভ গ্রিড */}
+    
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {groups.map(group => {
           const today = new Date();
           const startDate = new Date(group.startDate);
-          const isExpired = startDate < today; // গ্রুপের সময় পেরিয়ে গেছে কিনা
+          const isExpired = startDate < today; // group ar somay periye gele
 
           return (
             <div
@@ -69,24 +69,19 @@ const AllGroup = () => {
               </div>
 
               <div className="mt-4 flex flex-col gap-2">
-                <Link
-                  to={`/deatils/${group._id}`}
-                  className="bg-blue-600 hover:bg-blue-700 text-white text-center py-2 rounded"
-                >
-                  বিস্তারিত দেখুন
-                </Link>
+                
 
                 {isExpired ? (
                   <p className="text-red-500 font-medium text-center">
                      এই গ্রুপটি শেষ হয়ে গেছে
                   </p>
                 ) : (
-                  <button
-                    onClick={() => handleJoin(group)}
-                    className="bg-green-600 hover:bg-green-700 text-white py-2 rounded"
-                  >
-                    জয়েন করুন
-                  </button>
+                 <Link
+                  to={`/deatils/${group._id}`}
+                  className="bg-blue-600 hover:bg-blue-700 text-white text-center py-2 rounded"
+                >
+                  <button onClick={handleJoin}>Details</button>
+                </Link>
                 )}
               </div>
             </div>

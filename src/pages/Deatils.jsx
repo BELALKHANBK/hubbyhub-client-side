@@ -20,6 +20,9 @@ const Deatils = () => {
       navigate("/register"); 
       return;
     }
+    else{
+      navigate('/')
+    }
 
     const stored = JSON.parse(localStorage.getItem("joinedGroups")) || [];
     const alreadyJoined = stored.find(item => item._id === group._id);
