@@ -10,7 +10,7 @@ const Deatils = () => {
   const [group, setGroup] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/groups/${id}`)
+    fetch(`https://hobbyhub-pi.vercel.app/groups/${id}`)
       .then(res => res.json())
       .then(data => setGroup(data));
   }, [id]);

@@ -1,4 +1,3 @@
-// ✅ এটা ১০০% কাজ করে এমন React Awesome Reveal + Tailwind কোড
 import { Slide, Fade, Zoom } from "react-awesome-reveal";
 
 const TestAnimation = () => {
@@ -6,7 +5,7 @@ const TestAnimation = () => {
     <div className="min-h-screen bg-white dark:bg-black text-center py-10 px-4">
       <Slide direction="left" delay={100} duration={800} triggerOnce={false}>
         <h1 className="text-4xl font-bold text-blue-600 mb-4">
-          Slide Animation চলছে ✅
+          Slide Animation চলছে 
         </h1>
       </Slide>
 

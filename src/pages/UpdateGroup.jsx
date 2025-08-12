@@ -9,7 +9,7 @@ const UpdateGroup = () => {
 
   //  group load data
   useEffect(() => {
-    fetch(`http://localhost:5000/groups/${id}`)
+    fetch(`https://hobbyhub-pi.vercel.app/groups/${id}`)
       .then(res => res.json())
       .then(data => setGroup(data));
   }, [id]);
@@ -26,7 +26,7 @@ const UpdateGroup = () => {
     const { _id, ...updateData } = group;
 
     try {
-      const res = await fetch(`http://localhost:5000/groups/${id}`, {
+      const res = await fetch(`https://hobbyhub-pi.vercel.app/groups/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updateData),

@@ -24,7 +24,7 @@ const AuthProvider = ({ children }) => {
   const login = (email, password) =>
     signInWithEmailAndPassword(auth, email, password);
 
-  // Google Login ✅
+  // Google Login 
   const googleLogin = () => signInWithPopup(auth, googleProvider);
 
   // Logout

@@ -44,7 +44,7 @@ const CreateGroup = () => {
         userName: user.displayName,
         userEmail: user.email
       };
-      const res = await fetch("http://localhost:5000/groups", {
+      const res = await fetch("https://hobbyhub-pi.vercel.app/groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)

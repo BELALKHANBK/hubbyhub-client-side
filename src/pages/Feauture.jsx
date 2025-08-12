@@ -7,7 +7,7 @@ const Feature = () => {
   const [groups, setGroups] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/groups")
+    fetch("https://hobbyhub-pi.vercel.app/groups")
       .then(res => res.json())
       .then(data => {
         const today = new Date();

@@ -38,7 +38,7 @@ const Register = () => {
       });
   };
 
-  // ✅ Google Sign-In using Context
+  // Google Sign-In using Context
   const signInGoogle = () => {
     googleLogin()
       .then((result) => {

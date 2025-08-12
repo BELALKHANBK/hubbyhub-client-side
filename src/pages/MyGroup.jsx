@@ -12,7 +12,7 @@ const MyGroup = () => {
   useEffect(() => {
     const fetchGroups = async () => {
       try {
-        const res = await fetch("http://localhost:5000/groups");
+        const res = await fetch("https://hobbyhub-pi.vercel.app/groups");
         const data = await res.json();
 
         const myGroups = data.filter(
@@ -43,7 +43,7 @@ const MyGroup = () => {
 
     if (result.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:5000/groups/${id}`, {
+        const res = await fetch(`https://hobbyhub-pi.vercel.app/groups/${id}`, {
           method: "DELETE",
         });
         const data = await res.json();
